@@ -3,9 +3,9 @@ Plugin Name: Newsletters, Email Marketing, SMS and Popups by Omnisend
 Contributors: Omnisend
 Tags: email marketing, marketing, newsletter, sms, form
 Requires at least: 4.7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv3 or later
 URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,6 +122,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Award-winning support from real humans, 24/7, and free migration in 5 days
 
 == Changelog ==
+
+= 1.9.3 =
+
+* Confirmed compatibility with WordPress 7.2.
+
 
 = 1.9.2 =
 
