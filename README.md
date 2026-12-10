@@ -197,6 +197,12 @@ Run test locally:
 ./vendor/bin/phpunit tests/Omnisend/
 ```
 
+Storefront JS tests (Node 18 or greater, no packages needed):
+
+```shell
+node --test "tests/js/*.test.js"
+```
+
 ### Integration tests
 
 `tests/Integration` runs the plugin inside a real WordPress (the readme's `Tested up to` version) with MySQL. Omnisend API calls are answered by `HttpStub`; any request without a queued response fails the test.

@@ -16,7 +16,8 @@ use Omnisend\SDK\V1\Omnisend;
 class Sync {
 
 	/**
-	 * Sync and sets omnisend contact id for user
+	 * Syncs the user to Omnisend and binds the contact ID. The contact cookie is set later in the browser,
+	 * only after marketing consent (see Snippet::enqueue_contact_script).
 	 *
 	 * @param $user_id
 	 * @return void
@@ -26,7 +27,7 @@ class Sync {
 		if ( $user ) {
 			$omnisend_contact_id = self::sync_contact( $user );
 			if ( $omnisend_contact_id ) {
-				Snippet::set_contact_cookie_id( $omnisend_contact_id );
+				Snippet::remove_other_contact_cookie( $omnisend_contact_id );
 			}
 		}
 	}

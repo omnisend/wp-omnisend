@@ -12,6 +12,7 @@ final class PluginLoadTest extends IntegrationTestCase {
 		$this->assertSame( 10, has_action( 'profile_update', 'Omnisend\Internal\Sync::identify_user_on_profile_update' ) );
 		$this->assertSame( 10, has_action( OMNISEND_CORE_CRON_SYNC_CONTACT, 'Omnisend\Internal\Sync::sync_contacts' ) );
 		$this->assertSame( 10, has_action( 'wp_footer', 'Omnisend\Internal\Snippet::add' ) );
+		$this->assertSame( 10, has_action( 'wp_enqueue_scripts', 'Omnisend\Internal\Snippet::enqueue_contact_script' ) );
 	}
 
 	public function test_expect_contact_bound_when_user_registers_on_connected_store(): void {

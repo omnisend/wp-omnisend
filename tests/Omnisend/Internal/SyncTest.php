@@ -20,6 +20,12 @@ final class SyncTest extends TestCase
 
         Options::set_api_key('brandid-secret');
         wp_test_add_user(new WP_User(self::USER_ID, self::EMAIL));
+        unset($_COOKIE['omnisendContactID']);
+    }
+
+    protected function tearDown(): void
+    {
+        unset($_COOKIE['omnisendContactID']);
     }
 
     private function queue_lookup_found(string $contact_id): void
@@ -180,5 +186,38 @@ final class SyncTest extends TestCase
 
         $this->assertSame('legacy-contact', UserMetaData::get_contact_id(self::USER_ID));
         $this->assertSame(2, $this->request_count('POST'));
+    }
+
+    public function test_sync_does_not_set_contact_cookie(): void
+    {
+        $this->queue_lookup_not_found();
+        $this->queue_write(self::CONTACT_ID);
+
+        Sync::identify_user_by_id(self::USER_ID);
+
+        $this->assertSame(self::CONTACT_ID, UserMetaData::get_contact_id(self::USER_ID));
+        $this->assertArrayNotHasKey('omnisendContactID', $_COOKIE);
+    }
+
+    public function test_sync_removes_contact_cookie_of_another_contact(): void
+    {
+        $_COOKIE['omnisendContactID'] = 'other-contact';
+        $this->queue_lookup_not_found();
+        $this->queue_write(self::CONTACT_ID);
+
+        Sync::identify_user_by_id(self::USER_ID);
+
+        $this->assertArrayNotHasKey('omnisendContactID', $_COOKIE);
+    }
+
+    public function test_sync_keeps_contact_cookie_of_the_same_contact(): void
+    {
+        $_COOKIE['omnisendContactID'] = self::CONTACT_ID;
+        $this->queue_lookup_not_found();
+        $this->queue_write(self::CONTACT_ID);
+
+        Sync::identify_user_by_id(self::USER_ID);
+
+        $this->assertSame(self::CONTACT_ID, $_COOKIE['omnisendContactID']);
     }
 }

@@ -74,6 +74,7 @@ class Omnisend_Core_Bootstrap {
 
 		if ( ! self::is_omnisend_woocommerce_plugin_active() || ! self::is_omnisend_woocommerce_plugin_connected() ) {
 			add_action( 'wp_footer', 'Omnisend\Internal\Snippet::add' );
+			add_action( 'wp_enqueue_scripts', 'Omnisend\Internal\Snippet::enqueue_contact_script' );
 
 			add_action( 'user_register', 'Omnisend\Internal\Sync::identify_user_by_id' );
 			add_action(
