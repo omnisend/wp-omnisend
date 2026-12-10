@@ -10,10 +10,18 @@
 		return;
 	}
 
-	function hasContactCookie() {
-		return document.cookie.split( ';' ).some( function ( cookie ) {
-			return cookie.trim().indexOf( COOKIE_NAME + '=' ) === 0;
-		} );
+	function contactCookieValues() {
+		return document.cookie
+			.split( ';' )
+			.map( function ( cookie ) {
+				return cookie.trim();
+			} )
+			.filter( function ( cookie ) {
+				return cookie.indexOf( COOKIE_NAME + '=' ) === 0;
+			} )
+			.map( function ( cookie ) {
+				return cookie.slice( COOKIE_NAME.length + 1 );
+			} );
 	}
 
 	function hasMarketingConsent( consent ) {
@@ -21,13 +29,25 @@
 	}
 
 	function setContactCookie() {
-		if ( hasContactCookie() ) {
+		var value = encodeURIComponent( contactID );
+		var existing = contactCookieValues();
+		var hostname = location.hostname;
+		var domain = hostname.replace( /^www\./i, '' );
+
+		var isSameContact = existing.every( function ( current ) {
+			return current === value;
+		} );
+
+		if ( existing.length && isSameContact ) {
 			return;
 		}
 
-		var domain = location.hostname.replace( /^www\./i, '' );
+		if ( existing.length && domain !== hostname ) {
+			document.cookie = COOKIE_NAME + '=; path=/; domain=' + hostname + '; max-age=0';
+		}
+
 		document.cookie =
-			COOKIE_NAME + '=' + encodeURIComponent( contactID ) + '; path=/; domain=.' + domain + '; max-age=31536000';
+			COOKIE_NAME + '=' + value + '; path=/; domain=.' + domain + '; max-age=31536000';
 	}
 
 	function waitForConsent() {

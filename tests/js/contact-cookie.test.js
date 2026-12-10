@@ -103,9 +103,42 @@ test('sets the cookie once when consent is given later', () => {
     assert.strictEqual(consentManager.handlers.length, 0);
 });
 
-test('keeps an existing contact cookie', () => {
+test('keeps a contact cookie with the same contact ID', () => {
     const page = load({
         consentManager: createConsentManager({ marketing: true }),
+        cookie: 'omnisendContactID=contact-1'
+    });
+
+    assert.deepStrictEqual(page.written, []);
+});
+
+test('replaces a contact cookie of another contact', () => {
+    const page = load({
+        consentManager: createConsentManager({ marketing: true }),
+        cookie: 'omnisendContactID=contact-2',
+        hostname: 'shop.test'
+    });
+
+    assert.deepStrictEqual(page.written, [
+        'omnisendContactID=contact-1; path=/; domain=.shop.test; max-age=31536000'
+    ]);
+});
+
+test('removes another contact cookie on the www host before setting the cookie', () => {
+    const page = load({
+        consentManager: createConsentManager({ marketing: true }),
+        cookie: 'omnisendContactID=contact-2'
+    });
+
+    assert.deepStrictEqual(page.written, [
+        'omnisendContactID=; path=/; domain=www.shop.test; max-age=0',
+        'omnisendContactID=contact-1; path=/; domain=.shop.test; max-age=31536000'
+    ]);
+});
+
+test('sets no cookie of another contact before marketing consent', () => {
+    const page = load({
+        consentManager: createConsentManager(null),
         cookie: 'omnisendContactID=contact-2'
     });
 
