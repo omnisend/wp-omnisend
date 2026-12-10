@@ -220,4 +220,29 @@ final class SyncTest extends TestCase
 
         $this->assertSame(self::CONTACT_ID, $_COOKIE['omnisendContactID']);
     }
+
+    public function test_sync_removes_contact_cookie_of_another_contact_when_user_is_current(): void
+    {
+        $GLOBALS['wp_test_current_user_id'] = self::USER_ID;
+        $_COOKIE['omnisendContactID'] = 'other-contact';
+        $this->queue_lookup_not_found();
+        $this->queue_write(self::CONTACT_ID);
+
+        Sync::identify_user_by_id(self::USER_ID);
+
+        $this->assertArrayNotHasKey('omnisendContactID', $_COOKIE);
+    }
+
+    public function test_sync_keeps_admin_contact_cookie_when_admin_saves_another_user(): void
+    {
+        $GLOBALS['wp_test_current_user_id'] = 1;
+        $_COOKIE['omnisendContactID'] = 'admin-contact';
+        $this->queue_lookup_not_found();
+        $this->queue_write(self::CONTACT_ID);
+
+        Sync::identify_user_by_id(self::USER_ID);
+
+        $this->assertSame(self::CONTACT_ID, UserMetaData::get_contact_id(self::USER_ID));
+        $this->assertSame('admin-contact', $_COOKIE['omnisendContactID']);
+    }
 }
