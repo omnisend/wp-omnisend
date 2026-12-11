@@ -21,7 +21,7 @@
         "http-proxy-middleware": ">=2.0.8",
         "on-headers": ">=1.1.0",
         "minimatch": ">=3.1.4",
-        "serialize-javascript": ">=7.0.5",
+        "serialize-javascript": ">=7.1.5",
         "uuid": ">=11.1.1"
     },
     "peerDependencies": {
