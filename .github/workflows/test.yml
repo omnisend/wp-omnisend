@@ -30,3 +30,17 @@ jobs:
 
       - name: Run PHPUnit
         run: ./vendor/bin/phpunit tests/Omnisend/
+
+  JS-Tests:
+    name: JS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run storefront script tests
+        run: node --test "tests/js/*.test.js"

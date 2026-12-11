@@ -16,7 +16,8 @@ use Omnisend\SDK\V1\Omnisend;
 class Sync {
 
 	/**
-	 * Sync and sets omnisend contact id for user
+	 * Syncs the user to Omnisend and binds the contact ID. The contact cookie is set later in the browser,
+	 * only after marketing consent (see Snippet::enqueue_contact_script).
 	 *
 	 * @param $user_id
 	 * @return void
@@ -25,10 +26,22 @@ class Sync {
 		$user = get_userdata( $user_id );
 		if ( $user ) {
 			$omnisend_contact_id = self::sync_contact( $user );
-			if ( $omnisend_contact_id ) {
-				Snippet::set_contact_cookie_id( $omnisend_contact_id );
+			if ( $omnisend_contact_id && self::is_own_request( (int) $user_id ) ) {
+				Snippet::remove_other_contact_cookie( $omnisend_contact_id );
 			}
 		}
+	}
+
+	/**
+	 * Hooks also fire when an admin adds or edits another user; the request's cookies then belong to the admin.
+	 *
+	 * @param int $user_id
+	 * @return bool
+	 */
+	private static function is_own_request( int $user_id ): bool {
+		$current_user_id = get_current_user_id();
+
+		return 0 === $current_user_id || $current_user_id === $user_id;
 	}
 
 	/**
