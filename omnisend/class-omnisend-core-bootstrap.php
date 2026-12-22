@@ -35,9 +35,6 @@ const OMNISEND_CORE_CRON_SYNC_CONTACT = 'omni_send_cron_sync_contacts';
 
 // Hosts can be overridden in wp-config.php to run the plugin against a non production environment.
 defined( 'OMNISEND_CORE_API' ) || define( 'OMNISEND_CORE_API', 'https://api.omnisend.com/api' );
-// Retained deprecated base, used only by API key connections for the account write. The /api account routes
-// require permissions brand API keys do not have, and brand writes on /api are OAuth only.
-defined( 'OMNISEND_CORE_API_V3' ) || define( 'OMNISEND_CORE_API_V3', 'https://api.omnisend.com/v3' );
 defined( 'OMNISEND_CORE_OAUTH_ISSUER' ) || define( 'OMNISEND_CORE_OAUTH_ISSUER', 'https://app.omnisend.com' );
 const OMNISEND_CORE_SNIPPET_URL = 'https://omnisnippet1.com/inshop/launcher-v2.js';
 

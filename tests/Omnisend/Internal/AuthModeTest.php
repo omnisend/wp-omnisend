@@ -135,20 +135,21 @@ final class AuthModeTest extends TestCase
         $this->assertEquals('https://app.omnisend.com/oauth2/token', WP_Http_Test_Stub::last_request()['url']);
     }
 
-    public function test_sdk_connect_store_of_an_api_key_install_uses_the_retained_v3_account_write(): void
+    public function test_sdk_connect_store_of_an_api_key_install_writes_the_current_brand(): void
     {
         $this->connect_with_api_key();
 
-        WP_Http_Test_Stub::queue(WP_Http_Test_Stub::response(200, '{"verified":true}'));
+        WP_Http_Test_Stub::queue(WP_Http_Test_Stub::response(200, '{}'));
 
         $response = $this->client()->connect_store('wordpress');
 
         $this->assertFalse($response->get_wp_error()->has_errors());
 
         $request = WP_Http_Test_Stub::last_request();
-        $this->assertEquals('https://api.omnisend.com/v3/accounts/brandid', $request['url']);
-        $this->assertEquals('brandid-secret', $request['args']['headers']['X-API-Key']);
-        $this->assertArrayNotHasKey('Authorization', $request['args']['headers']);
+        $this->assertEquals('https://api.omnisend.com/api/brands/current', $request['url']);
+        $this->assertEquals('Omnisend-API-Key brandid-secret', $request['args']['headers']['Authorization']);
+        $this->assertEquals('2026-03-15', $request['args']['headers']['Omnisend-Version']);
+        $this->assertArrayNotHasKey('X-API-Key', $request['args']['headers']);
         $this->assertEquals('test-plugin', $request['args']['headers']['X-INTEGRATION-NAME']);
     }
 
